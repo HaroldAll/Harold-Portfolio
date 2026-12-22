@@ -1,85 +1,102 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
-
 
 const navigationLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'AI Evaluation', href: '#ai-evaluation' },
-  { label: 'Numerical Test', href: '#evaluation-case-study' },
-  { label: 'Instruction Test', href: '#instruction-evaluation' },
-  { label: 'Factual Test', href: '#factual-evaluation' },
-  { label: 'Code Review', href: '#code-review' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ]
-
-
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const closeMenu = () => setMenuOpen(false)
 
-  return (
-    <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#080d18]/90 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeMenu()
+      }
+    }
 
-        {/* Brand */}
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        closeMenu()
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
+  return (
+    <header className="fixed left-0 top-0 z-50 w-full border-b border-[#D8C3A5]/40 bg-[#F7F2E8]/95 shadow-sm backdrop-blur-xl">
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-6 sm:py-5 lg:px-10"
+      >
         <a
           href="#home"
           onClick={closeMenu}
-          className="text-2xl font-black tracking-widest text-white"
+          className="font-serif text-2xl font-bold tracking-tight text-[#30251F]"
+          aria-label="Harold Osagiede home"
         >
-          HAROLD<span className="text-blue-500">.</span>
+          HAROLD<span className="text-[#C47758]">.</span>
         </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden items-center gap-6 xl:flex">
           {navigationLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-slate-400 transition hover:text-blue-400"
+              className="text-sm font-semibold text-[#766B61] transition-colors duration-200 hover:text-[#C47758]"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        {/* Contact Button */}
         <a
           href="#contact"
-          className="hidden items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 lg:inline-flex"
+          className="hidden items-center gap-2 rounded-md bg-[#D8C3A5] px-5 py-3 text-sm font-bold text-[#30251F] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C47758] hover:text-white xl:inline-flex"
         >
           Let's Talk
           <ArrowUpRight size={16} />
         </a>
 
-        {/* Mobile Menu Button */}
         <button
           type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="text-white lg:hidden"
+          onClick={() => setMenuOpen((previous) => !previous)}
+          className="rounded-lg p-3 text-[#30251F] transition hover:bg-[#D8C3A5]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C47758] xl:hidden"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
-          {menuOpen ? <X size={25} /> : <Menu size={25} />}
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>
 
-      {/* Mobile Navigation */}
       {menuOpen && (
-        <div className="border-t border-white/10 bg-[#080d18] px-6 py-5 lg:hidden">
-          <div className="flex flex-col gap-5">
+        <div
+          id="mobile-navigation"
+          className="border-t border-[#D8C3A5]/50 bg-[#F7F2E8] px-6 py-6 shadow-lg xl:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
             {navigationLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={closeMenu}
-                className="text-sm font-medium text-slate-300 transition hover:text-blue-400"
+                className="rounded-lg px-4 py-3 text-sm font-semibold text-[#30251F] transition-colors hover:bg-[#D8C3A5]/30 hover:text-[#C47758] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C47758]"
               >
                 {link.label}
               </a>
@@ -88,12 +105,12 @@ function Navbar() {
             <a
               href="#contact"
               onClick={closeMenu}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white"
+              className="mt-3 inline-flex items-center justify-center gap-2 rounded-md bg-[#D8C3A5] px-5 py-4 text-sm font-bold text-[#30251F] transition hover:bg-[#C47758] hover:text-white"
             >
               Let's Talk
               <ArrowUpRight size={16} />
             </a>
-          </div>
+          </nav>
         </div>
       )}
     </header>

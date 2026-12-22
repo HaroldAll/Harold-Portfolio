@@ -9,7 +9,46 @@
   margin-bottom: 24px;
 
   &:hover {
-    border-color: var(--accent-border);
+    border-color: 
+/* Shared portfolio component styles */
+
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.dark-section {
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+}
+
+.dark-section h1,
+.dark-section h2,
+.dark-section h3,
+.dark-section h4 {
+  color: var(--color-ivory);
+}
+
+.dark-section .text-muted {
+  color: var(--color-sand);
+}
+
+.terracotta-link {
+  color: var(--color-terracotta);
+  transition: color 0.2s ease;
+}
+
+.terracotta-link:hover {
+  color: var(--color-brown);
+}
+
+@media (max-width: 640px) {
+  .mobile-full-width {
+    width: 100%;
+  }
+}
+var(--accent-border);
   }
   &:focus-visible {
     outline: 2px solid var(--accent);

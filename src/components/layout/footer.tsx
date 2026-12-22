@@ -1,58 +1,88 @@
 
-import { ArrowUp } from 'lucide-react'
-
+import {
+  ArrowUp,
+  Code2,
+  BriefcaseBusiness,
+} from 'lucide-react'
 
 const footerLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'AI Evaluation', href: '#ai-evaluation' },
-  { label: 'Instruction Test', href: '#instruction-evaluation' },
-  { label: 'Factual Test', href: '#factual-evaluation' },
-  { label: 'Code Review', href: '#code-review' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ]
 
-
 function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#080d18] px-6 py-10 lg:px-10">
+    <footer className="border-t border-[#D8C3A5]/20 bg-[#30251F] px-6 py-10 text-[#D8C3A5] lg:px-10">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div>
-            <a href="#home" className="text-2xl font-black tracking-widest text-white">
-              HAROLD<span className="text-blue-500">.</span>
+        <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
+          <div className="text-center md:text-left">
+            <a
+              href="#home"
+              className="font-serif text-2xl font-bold tracking-tight text-[#F7F2E8]"
+            >
+              HAROLD<span className="text-[#C47758]">.</span>
             </a>
-            <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500">
-              Software development, AI evaluation, and analytical problem-solving.
+
+            <p className="mt-3 max-w-sm text-sm leading-6 text-[#D8C3A5]/70">
+              Software development, AI evaluation, and practical digital
+              product development.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-4">
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap justify-center gap-x-6 gap-y-4"
+          >
             {footerLinks.map((link) => (
-              <a key={link.label} href={link.href} className="text-sm text-slate-400 transition hover:text-blue-400">
+              <a
+                key={link.label}
+                href={link.href}
+                className="text-sm font-medium text-[#D8C3A5]/80 transition-colors hover:text-[#D99576]"
+              >
                 {link.label}
               </a>
             ))}
-          </div>
+          </nav>
 
-          <div className="flex items-center gap-5">
-            <a href="https://github.com/" target="_blank" rel="noreferrer" className="text-sm text-slate-400 hover:text-white">
-              GitHub
+          <div className="flex items-center gap-4">
+            <a
+              href="https://github.com/HaroldAll"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub profile"
+              className="rounded-full border border-[#D8C3A5]/20 p-3 transition hover:border-[#C47758] hover:text-[#D99576]"
+            >
+              <Code2 size={19} />
             </a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" className="text-sm text-slate-400 hover:text-white">
-              LinkedIn
+
+            <a
+              href="https://www.linkedin.com/in/harold-osagiede/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn profile"
+              className="rounded-full border border-[#D8C3A5]/20 p-3 transition hover:border-[#C47758] hover:text-[#D99576]"
+            >
+              <BriefcaseBusiness size={19} />
             </a>
-            <a href="#home" aria-label="Back to top" className="rounded-lg border border-white/10 p-3 text-slate-400 hover:border-blue-500 hover:text-blue-400">
-              <ArrowUp size={18} />
+
+            <a
+              href="#home"
+              aria-label="Back to top"
+              className="rounded-full bg-[#C47758] p-3 text-white transition hover:bg-[#B66A4C]"
+            >
+              <ArrowUp size={19} />
             </a>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-600 sm:flex-row">
-          <p>© {new Date().getFullYear()} Harold. All rights reserved.</p>
-          <p>Designed and developed with React and TypeScript.</p>
+        <div className="mt-10 border-t border-[#D8C3A5]/15 pt-6 text-center">
+          <p className="text-xs text-[#D8C3A5]/60">
+            © {new Date().getFullYear()} Harold Osagiede. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
